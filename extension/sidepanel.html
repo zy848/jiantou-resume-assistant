@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>简投</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="logo">简</div>
+    <div><span class="overline">AI WEB AUTOFILL</span><h1>公司网申代填</h1></div>
+    <span id="ai-badge" class="ai-badge pending">连接中</span>
+    <button id="settings" class="icon-button" title="打开本地设置">⚙</button>
+  </header>
+
+  <main>
+    <section class="autofill-hero">
+      <span class="overline">CURRENT WEBSITE</span>
+      <h2 id="current-page-title">打开公司的在线简历页面</h2>
+      <p id="current-page-host">AI 会识别当前网页字段，并使用你的在线简历生成代填预览。</p>
+      <div class="connection">
+        <span id="connection-dot" class="dot pending"></span>
+        <div><strong id="connection-title">正在连接</strong><small id="connection-detail">检查 App 与在线简历</small></div>
+      </div>
+      <button id="scan" class="button primary">✦ AI 识别当前网页</button>
+      <small class="safe-note">先预览，确认后才写入网页 · 永不自动提交</small>
+    </section>
+
+    <section class="panel controls">
+      <label class="target-picker">
+        <span>关联目标岗位（可选）</span>
+        <select id="target-job"><option value="">使用通用在线简历</option></select>
+      </label>
+      <div id="scan-summary" class="scan-summary hidden"></div>
+    </section>
+
+    <section id="plan-section" class="hidden">
+      <div class="section-heading">
+        <div><span class="overline">AI FILL PLAN</span><h2>网页代填预览</h2><small id="plan-mode">正在生成语义匹配</small></div>
+        <button id="toggle-all" class="text-button">全部取消</button>
+      </div>
+      <div id="job-card" class="job-card hidden"></div>
+      <div id="warnings"></div>
+      <div id="plan-list"></div>
+      <div class="apply-bar">
+        <div><strong id="selected-count">0</strong><small>个字段已选择</small></div>
+        <button id="apply" class="button primary">确认并填写到网页</button>
+      </div>
+    </section>
+
+    <section id="empty" class="empty">
+      <div class="empty-mark">01—03</div>
+      <h2>三步完成公司网申</h2>
+      <ol><li>打开公司在线简历页面</li><li>点击“AI 识别当前网页”</li><li>核对后写入网页，最后由你提交</li></ol>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

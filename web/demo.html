@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星河科技 · AI 产品经理申请</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f3f3f1;color:#111;font:15px/1.5 system-ui,-apple-system,sans-serif}.shell{width:min(100% - 32px,760px);margin:50px auto}.notice{background:#080808;color:#fff;border-radius:14px;padding:13px 17px;margin-bottom:18px}.card{background:white;border:1px solid #d8d8d5;border-radius:20px;padding:34px;box-shadow:0 20px 55px rgba(0,0,0,.07)}h1{margin:0 0 8px;font-size:30px}.meta{color:#70706d;margin-bottom:24px}.description{background:#f3f3f0;border-radius:14px;padding:18px;margin-bottom:26px}.description h2{font-size:16px;margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:block}.field.wide{grid-column:1/-1}.field span,fieldset legend{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#555}input,select,textarea,[contenteditable=true]{width:100%;border:1px solid #cfcfcb;border-radius:9px;padding:10px 11px;font:inherit;background:#fff;min-height:44px}textarea{resize:vertical}fieldset{grid-column:1/-1;border:1px solid #d9d9d5;border-radius:12px;padding:13px}.options{display:flex;gap:20px}.options label{display:flex;align-items:center;gap:6px}.options input{width:auto;min-height:0}.submit{margin-top:25px;padding:12px 18px;border:0;border-radius:9px;background:#bbb;color:white;font-weight:800;cursor:not-allowed}@media(max-width:600px){.grid{grid-template-columns:1fr}.field.wide{grid-column:auto}.card{padding:22px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="notice">这是简投自带的本地演示页，不会发送或保存表单内容。请在这里测试扩展。</div>
+    <article class="card">
+      <h1>AI 产品经理</h1>
+      <div class="meta">星河科技 · 上海 · 全职</div>
+      <section class="description">
+        <h2>岗位说明</h2>
+        <p>负责 AI 助手产品规划、用户研究和跨团队交付。希望候选人具备大模型产品经验、数据分析能力、敏捷项目管理经验，能够把复杂技术转化为清晰的用户体验。</p>
+      </section>
+      <form class="grid" onsubmit="event.preventDefault()">
+        <label class="field"><span>姓名</span><input name="full_name" autocomplete="name"></label>
+        <label class="field"><span>邮箱</span><input name="email" type="email" autocomplete="email"></label>
+        <label class="field"><span>手机号</span><input name="phone" autocomplete="tel"></label>
+        <label class="field"><span>现居城市</span><input name="location" autocomplete="address-level2"></label>
+        <label class="field"><span>LinkedIn</span><input name="linkedin" type="url"></label>
+        <label class="field"><span>GitHub</span><input name="github" type="url"></label>
+        <label class="field"><span>当前公司</span><input name="current_company"></label>
+        <label class="field"><span>当前职位</span><input name="current_title"></label>
+        <label class="field"><span>最高学历</span><select name="degree"><option value="">请选择</option><option>大专</option><option>本科</option><option>硕士</option><option>博士</option></select></label>
+        <label class="field"><span>培养单位</span><input name="education_provider"></label>
+        <label class="field wide"><span>科研产出</span><textarea name="research_output" rows="3"></textarea></label>
+        <label class="field wide"><span>能力标签</span><textarea name="capability_tags" rows="3"></textarea></label>
+        <label class="field wide"><span>个人简介</span><textarea name="summary" rows="5"></textarea></label>
+        <div class="field wide"><span id="strengths-label">个人优势陈述</span><div role="textbox" contenteditable="true" aria-labelledby="strengths-label"></div></div>
+        <fieldset><legend>是否愿意搬迁</legend><div class="options"><label><input type="radio" name="relocate" value="是">是</label><label><input type="radio" name="relocate" value="否">否</label></div></fieldset>
+        <label class="field wide"><span>上传简历</span><input name="resume_file" type="file" accept=".pdf,.docx"></label>
+      </form>
+      <button class="submit" type="button" disabled>演示页不允许提交</button>
+    </article>
+  </main>
+</body>
+</html>

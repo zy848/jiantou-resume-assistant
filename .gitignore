@@ -1,0 +1,16 @@
+.venv/
+config.env
+data/profile.json
+data/*.tmp
+data/*.db
+data/*.db-shm
+data/*.db-wal
+__pycache__/
+*.pyc
+.DS_Store
+desktop/node_modules/
+desktop/.build-venv/
+desktop/.sidecar-build/
+desktop/src-tauri/target/
+desktop/src-tauri/binaries/*
+!desktop/src-tauri/binaries/.gitkeep

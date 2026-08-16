@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "basics": {
+    "full_name": "张明",
+    "preferred_name": "",
+    "email": "zhangming@example.com",
+    "phone": "+86 138 0000 0000",
+    "location": "上海",
+    "linkedin": "https://www.linkedin.com/in/example",
+    "github": "https://github.com/example",
+    "portfolio": "",
+    "website": ""
+  },
+  "target": {
+    "role": "AI 产品经理",
+    "salary": "",
+    "availability": "一个月内",
+    "work_authorization": "",
+    "requires_sponsorship": "",
+    "willing_to_relocate": "否"
+  },
+  "summary": "具有 AI 产品规划和跨团队交付经验，关注复杂技术的产品化落地。",
+  "education": [
+    {
+      "school": "示例大学",
+      "degree": "本科",
+      "major": "信息管理",
+      "location": "上海",
+      "start_date": "2017-09",
+      "end_date": "2021-06",
+      "gpa": "",
+      "description": ""
+    }
+  ],
+  "experience": [
+    {
+      "company": "示例科技",
+      "title": "产品经理",
+      "location": "上海",
+      "start_date": "2022-03",
+      "end_date": "",
+      "current": true,
+      "highlights": [
+        "负责 AI 助手从需求研究到上线迭代的完整流程。",
+        "协调算法、研发和设计团队完成多个版本交付。"
+      ]
+    }
+  ],
+  "projects": [],
+  "skills": ["产品规划", "用户研究", "数据分析", "敏捷项目管理"],
+  "languages": [{"name": "英语", "proficiency": "工作沟通"}],
+  "certifications": [],
+  "links": [],
+  "source_text": "这是用于本地演示的虚构档案，请勿用于真实投递。"
+}

@@ -1,0 +1,15 @@
+[package]
+name = "jiantou"
+version = "0.7.2"
+description = "AI 公司网申代填助手"
+authors = ["Jiantou"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

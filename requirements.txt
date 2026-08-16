@@ -1,0 +1,3 @@
+# The server and DOCX/TXT support use only Python's standard library.
+# This optional dependency adds text extraction for ordinary (non-scanned) PDFs.
+pypdf>=5,<7

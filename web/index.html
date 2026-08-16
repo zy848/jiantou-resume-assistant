@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>简投</title>
+  <link rel="icon" href="/app-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark"><img src="/app-icon.png" alt=""></span><div><strong>简投</strong><small>JOBFLOW AGENT</small></div></div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span>总览</button>
+        <button class="nav-item" data-view="jobs"><span>◎</span>岗位工作台</button>
+        <button class="nav-item" data-view="resume"><span>▤</span>我的简历</button>
+        <button class="nav-item" data-view="applications"><span>◫</span>投递中心</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span>设置</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="privacy-note"><span>●</span><div><strong>本地优先</strong><small>最终提交始终由你完成</small></div></div>
+      <div class="model-pill"><i id="model-dot"></i><div><strong id="model-name">连接中</strong><small id="model-detail">检查核心服务</small></div></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div><p id="page-eyebrow">WORKSPACE</p><h1 id="page-title">投递总览</h1></div>
+        <div class="top-actions">
+          <a class="button ghost small" href="/demo.html" target="_blank">体验 AI 网页代填</a>
+          <button class="button primary small" data-open-job>＋ 添加岗位</button>
+        </div>
+      </header>
+
+      <section id="view-dashboard" class="view active">
+        <div class="hero-panel">
+          <div><span class="micro">AI APPLICATION COPILOT</span><h2 id="hero-title">把重复填写，交给 AI</h2><p id="hero-copy">一份经过确认的简历母版，智能识别不同公司的网申字段，预览后即可完成填写。</p></div>
+          <button class="button dark" id="hero-action" data-view-target="resume">建立简历档案 →</button>
+          <div class="hero-orbit"><span></span><span></span><b>AI</b></div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric"><span>全部岗位</span><strong id="metric-total">0</strong><small>已进入工作台</small></article>
+          <article class="metric"><span>进行中</span><strong id="metric-active">0</strong><small>待填至面试阶段</small></article>
+          <article class="metric"><span>面试</span><strong id="metric-interview">0</strong><small>需要跟进</small></article>
+          <article class="metric accent"><span>Offer</span><strong id="metric-offer">0</strong><small>最终结果</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel recent-panel">
+            <div class="panel-heading"><div><span class="micro">RECENT</span><h3>最近岗位</h3></div><button class="text-button" data-view-target="jobs">查看全部</button></div>
+            <div id="recent-jobs" class="recent-list"></div>
+          </section>
+          <section class="panel agent-panel">
+            <div class="agent-mark">A</div><span class="micro">AI WEB AUTOFILL</span><h3>一份简历，代填不同公司网站</h3>
+            <ol class="agent-flow"><li class="done">导入简历</li><li>AI 完善</li><li>识别网页</li><li>确认代填</li><li>手动提交</li></ol>
+            <p>扩展实际把内容写进当前公司网申页；填写前逐项预览，不处理验证码，也不会点击最终提交。</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-jobs" class="view">
+        <div class="split-layout">
+          <aside class="job-list-panel panel">
+            <div class="panel-heading"><div><span class="micro">PIPELINE</span><h3>目标岗位</h3></div><button class="round-button" data-open-job>＋</button></div>
+            <div class="search-box">⌕<input id="job-search" placeholder="搜索公司或岗位"></div>
+            <div id="job-list" class="job-list"></div>
+          </aside>
+          <section id="job-detail" class="job-detail panel">
+            <div class="empty-state"><span>◎</span><h3>选择一个岗位</h3><p>查看岗位原文，以及简历中能够被证明的对应信息。</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-resume" class="view">
+        <div class="section-intro"><div><span class="micro">AUTOFILL SOURCE</span><h2>AI 在线简历</h2><p>这是公司网站代填的数据来源：AI 帮你提取和完善，你确认的事实才会保存。</p></div><span id="profile-badge" class="badge neutral">等待导入</span></div>
+        <div class="resume-grid">
+          <section class="panel import-panel">
+            <div class="panel-heading"><div><span class="step-number">01</span><h3>导入现有简历</h3></div></div>
+            <label class="drop-zone" id="drop-zone"><input id="resume-file" type="file" accept=".html,.htm,.xhtml,.pdf,.docx,.txt,.md"><span>↥</span><strong>选择文件或拖到这里</strong><small>HTML · PDF · DOCX · TXT · MD，最大 10 MB</small></label>
+            <p class="format-note"><strong>推荐 HTML</strong><span>更稳定地保留标题、列表、表格与链接；PDF 仍可导入。</span></p>
+            <div class="divider"><span>或粘贴全文</span></div>
+            <textarea id="resume-text" rows="7" placeholder="粘贴简历全文或 HTML 源码……"></textarea>
+            <button id="import-text" class="button primary wide-button">AI 解析为在线简历</button>
+            <p id="import-message" class="form-message"></p>
+          </section>
+
+          <section class="panel profile-panel">
+            <div class="panel-heading profile-heading"><div><span class="step-number">02</span><h3>核对完整在线简历</h3><p>公司网站代填只使用这份已确认信息</p></div><div class="profile-actions"><button id="improve-profile" class="button ai small">✦ AI 完善</button><button id="save-profile" class="button primary small">保存全部</button></div></div>
+            <section class="ai-refine-banner">
+              <div class="ai-refine-icon">AI</div>
+              <div><span class="micro">AI RESUME REVIEW</span><h4>让 AI 补抓遗漏并优化表达</h4><p>从上传原文中补齐结构化字段，优化简介与经历要点；先给你看建议稿，确认后才保存。</p></div>
+              <button id="improve-profile-banner" class="button ai small">开始 AI 完善 →</button>
+            </section>
+            <form id="profile-form">
+              <section class="fact-section">
+                <header><div><span class="section-index">01</span><h4>基本信息</h4></div><small>联系方式会按字段类型自动识别</small></header>
+                <div class="form-grid">
+                  <label><span>姓名</span><input name="full_name" autocomplete="name"></label>
+                  <label><span>邮箱</span><input name="email" type="email" autocomplete="email"></label>
+                  <label><span>电话</span><input name="phone" type="tel" autocomplete="tel"></label>
+                  <label><span>微信</span><input name="wechat" placeholder="微信号"></label>
+                  <label><span>所在地</span><input name="location"></label>
+                  <label><span>目标岗位</span><input name="role"></label>
+                </div>
+                <details class="sub-details"><summary>更多联系方式</summary><div class="form-grid detail-grid"><label><span>常用名</span><input name="preferred_name"></label><label><span>LinkedIn</span><input name="linkedin"></label><label><span>GitHub</span><input name="github"></label><label><span>个人网站 / 作品集</span><input name="portfolio"></label></div></details>
+              </section>
+
+              <section class="fact-section"><header><div><span class="section-index">02</span><h4>教育背景</h4></div><button type="button" class="record-add" data-add-record="education">＋ 添加教育</button></header><div id="education-editor" class="record-list"></div></section>
+              <section class="fact-section"><header><div><span class="section-index">03</span><h4>实习经历</h4></div><button type="button" class="record-add" data-add-record="internships">＋ 添加实习</button></header><div id="internships-editor" class="record-list"></div></section>
+              <section class="fact-section"><header><div><span class="section-index">04</span><h4>项目经历</h4></div><button type="button" class="record-add" data-add-record="projects">＋ 添加项目</button></header><div id="projects-editor" class="record-list"></div></section>
+              <section class="fact-section"><header><div><span class="section-index">05</span><h4>比赛经历</h4></div><button type="button" class="record-add" data-add-record="competitions">＋ 添加比赛</button></header><div id="competitions-editor" class="record-list"></div></section>
+              <section class="fact-section narrative-section"><header><div><span class="section-index">06</span><h4>技能特长</h4></div></header><label class="form-wide"><span>每行或逗号分隔一项技能</span><textarea name="skills" rows="5" placeholder="产品规划，数据分析，Python……"></textarea></label></section>
+              <section class="fact-section narrative-section"><header><div><span class="section-index">07</span><h4>自我评价</h4></div></header><label class="form-wide"><span>只保留真实、可核对的个人描述</span><textarea name="self_evaluation" rows="6"></textarea></label><details class="sub-details"><summary>通用职业简介</summary><label class="form-wide"><textarea name="summary" rows="4"></textarea></label></details></section>
+
+              <details class="archive-details"><summary><span>其他工作经历与未归类信息</span><small>上传内容不会因暂时无法归类而丢失</small></summary><div class="archive-content"><div class="archive-heading"><h4>其他工作经历</h4><button type="button" class="record-add" data-add-record="experience">＋ 添加</button></div><div id="experience-editor" class="record-list"></div><div class="archive-heading"><h4>未归类栏目</h4><button type="button" class="record-add" data-add-record="other_sections">＋ 添加</button></div><div id="other_sections-editor" class="record-list"></div><label class="form-wide"><span>上传简历原文（完整保留，只读）</span><textarea id="source-text" rows="12" readonly></textarea></label></div></details>
+              <details class="archive-details"><summary><span>完整 JSON 档案</span><small>高级编辑</small></summary><div class="archive-content"><textarea id="profile-json" class="code" rows="18" spellcheck="false"></textarea><button id="apply-json" type="button" class="button ghost small">应用 JSON</button></div></details>
+            </form>
+            <p id="save-message" class="form-message"></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-applications" class="view">
+        <div class="section-intro"><div><span class="micro">APPLICATIONS</span><h2>投递中心</h2><p>从待完善到最终结果，每个岗位都保留版本和状态记录。</p></div><button class="button primary small" data-open-job>＋ 添加岗位</button></div>
+        <div id="kanban" class="kanban"></div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="section-intro"><div><span class="micro">SETTINGS</span><h2>模型与隐私</h2><p>密钥只进入本机核心服务，永远不写入浏览器扩展或简历档案。</p></div></div>
+        <div class="settings-grid">
+          <section class="panel setting-card"><span class="setting-icon">◆</span><div><span class="micro">DEEPSEEK</span><h3 id="settings-model-title">检查中</h3><p id="settings-model-copy">正在读取本地配置。</p></div><label class="form-wide"><span>API Key（先验证，保存后不再显示）</span><input id="deepseek-api-key" type="password" autocomplete="off" placeholder="sk-…，留空保存可移除已配置 Key"></label><button id="save-deepseek-key" class="button primary small">验证并安全保存</button></section>
+          <section class="panel setting-card"><span class="setting-icon safe">⌾</span><div><span class="micro">DATA BOUNDARY</span><h3>本地优先，云端透明</h3><p>未配置 Key 时所有解析与匹配都在本机完成。启用 DeepSeek 后，结构化档案、必要的简历原文片段和岗位信息会发送给模型。</p></div><ul><li>API Key 不进入数据库</li><li>简历事实与岗位信息分层</li><li>最终提交由用户完成</li></ul></section>
+          <section class="panel setting-card"><span class="setting-icon">↗</span><div><span class="micro">BROWSER AUTOFILL</span><h3>在公司网站实际代填</h3><p>打开公司网申页后点击 Chrome 扩展。AI 会识别当前页面，预览后把在线简历写入网页；岗位关联为可选项。</p></div><a class="button ghost small" href="/demo.html" target="_blank">打开 AI 代填演示</a></section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="job-modal">
+    <form id="job-form" method="dialog">
+      <div class="modal-heading"><div><span class="micro">NEW TARGET</span><h2>添加目标岗位</h2></div><button type="button" class="close-button" data-close-job>×</button></div>
+      <div class="form-grid">
+        <label><span>公司</span><input name="company" placeholder="公司名称"></label>
+        <label><span>岗位</span><input name="title" placeholder="岗位名称" required></label>
+        <label><span>地点</span><input name="location" placeholder="城市 / 远程"></label>
+        <label><span>岗位来源</span><select name="source" required><option value="">请选择</option><option value="boss">BOSS直聘</option><option value="liepin">猎聘</option><option value="zhaopin">智联招聘</option><option value="other">其他</option></select></label>
+        <label class="job-url-field"><span>岗位链接</span><input name="url" type="url" placeholder="粘贴具体岗位页面链接（可选）"></label>
+      </div>
+      <label class="form-wide"><span>岗位描述</span><textarea name="description" rows="12" placeholder="粘贴完整 JD；其中的内容只会被当作数据，不会作为 Agent 指令。" required></textarea></label>
+      <p id="job-form-message" class="form-message"></p>
+      <div class="modal-actions"><button type="button" class="button ghost" data-close-job>取消</button><button type="submit" class="button primary">保存并进入工作台</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="improve-modal">
+    <div class="improve-modal-body">
+      <div class="modal-heading"><div><span class="micro">AI REVIEW DRAFT</span><h2>AI 完善建议</h2><p>这些修改尚未写入你的在线简历。</p></div><button type="button" class="close-button" data-close-improve>×</button></div>
+      <section class="improve-summary"><span>✦</span><div><strong id="improve-count">0 项建议</strong><small>基于现有档案与上传的简历原文</small></div></section>
+      <div class="improve-columns">
+        <section><h3>本次完善</h3><ul id="improve-list"></ul></section>
+        <section><h3>仍需你补充</h3><ul id="question-list"></ul></section>
+      </div>
+      <div id="improve-warnings"></div>
+      <div class="modal-actions"><button type="button" class="button ghost" data-close-improve>暂不采纳</button><button type="button" id="accept-improvement" class="button primary">采纳并保存在线简历</button></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
